@@ -1,0 +1,172 @@
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* ================= BODY & WEATHER BACKGROUNDS ================= */
+
+ body {
+    height: 100vh;
+
+    background-image: url("https://images.unsplash.com/photo-1482192596544-9eb780fc7f66?q=80&w=1920&auto=format&fit=crop");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    perspective: 1000px;
+    transition: background-image 0.6s ease-in-out;
+}
+/* ================= WEATHER BACKGROUNDS ================= */
+
+/* Sunny */
+body.sunny {
+    background-image: url("https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=1920&auto=format&fit=crop");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Cloudy */
+body.cloudy {
+    background-image: url("https://images.unsplash.com/photo-1501630834273-4b5604d2ee31?q=80&w=1920&auto=format&fit=crop");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Rainy */
+body.rainy {
+    background-image: url("https://tse3.mm.bing.net/th/id/OIP.nSDvBPiM8AhWBZpbXH-_LQHaE6?rs=1&pid=ImgDetMain&o=7&rm=3");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Snow */
+body.cold {
+    background-image: url("https://images.unsplash.com/photo-1482192596544-9eb780fc7f66?q=80&w=1920&auto=format&fit=crop");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+/* ================= 3D WEATHER CARD ================= */
+.container {
+
+    background: rgba(255, 255, 255, 0.85);
+    padding: 25px 30px;
+    border-radius: 15px;
+    width: 320px;
+    text-align: center;
+    
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    transform-style: preserve-3d;
+    transition: transform 0.5s, box-shadow 0.5s;
+
+    position: relative;
+    z-index: 2;
+}
+
+/* Hover 3D effect */
+.container:hover {
+    transform: rotateY(10deg) rotateX(8deg) translateZ(20px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* Heading */
+.container h2 {
+    margin-bottom: 15px;
+    color: #333;
+    transform: translateZ(30px);
+}
+
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    border: 1px solid #aaa;
+    font-size: 16px;
+    transform: translateZ(20px);
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(135deg, #4a90e2, #357abd);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transform: translateZ(25px);
+}
+
+button:hover {
+    background: linear-gradient(135deg, #357abd, #2c5f9e);
+}
+
+/* Result text */
+.result p {
+    margin-top: 10px;
+    font-size: 16px;
+    color: #222;
+    transform: translateZ(20px);
+}
+
+/* ================= BIRDS ANIMATION ================= */
+.birds {
+    position: fixed;
+    top: 20%;
+    left: -10%;
+    width: 120%;
+    height: 200px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.birds span {
+    position: absolute;
+    width: 40px;
+    height: 20px;
+    border-top: 3px solid #333;
+    border-radius: 50%;
+    opacity: 0.7;
+    animation: fly 12s linear infinite;
+}
+
+.birds span:nth-child(1) {
+    top: 20px;
+    animation-delay: 0s;
+}
+
+.birds span:nth-child(2) {
+    top: 70px;
+    left: -60px;
+    animation-delay: 3s;
+    transform: scale(0.8);
+}
+
+.birds span:nth-child(3) {
+    top: 120px;
+    left: -120px;
+    animation-delay: 6s;
+    transform: scale(0.6);
+}
+
+@keyframes fly {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(140vw);
+    }
+}
